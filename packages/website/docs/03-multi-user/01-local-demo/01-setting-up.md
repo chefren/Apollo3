@@ -41,7 +41,8 @@ file:
 name: apollo-local-testing
 services:
   apollo-collaboration-server:
-    image: 'ghcr.io/gmod/apollo-collaboration-server:latest'
+    image:
+      'ghcr.io/${{ github.repository_owner }}/apollo-collaboration-server:latest'
     depends_on:
       db:
         condition: service_healthy

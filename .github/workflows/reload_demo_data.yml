@@ -80,7 +80,7 @@ jobs:
           PORT: ${{ vars.PORT }}
           ROOT_USER_PASSWORD: ${{ secrets.ROOT_USER_PASSWORD }}
         run: |
-          docker --context "$ENVIRONMENT" pull "ghcr.io/gmod/apollo-cli:${DOCKER_TAG}"
+          docker --context "$ENVIRONMENT" pull "ghcr.io/${{ github.repository_owner }}/apollo-cli:${DOCKER_TAG}"
           function apollo() {
             docker \
               --context "$ENVIRONMENT" \
@@ -91,7 +91,7 @@ jobs:
               --volume /home/ec2-user/.config/apollo-cli:/root/.config/apollo-cli \
               --volume /home/ec2-user/data:/data \
               --env "APOLLO_PROFILE=${ENVIRONMENT}" \
-              "ghcr.io/gmod/apollo-cli:${DOCKER_TAG}" \
+              "ghcr.io/${{ github.repository_owner }}/apollo-cli:${DOCKER_TAG}" \
               "$@"
           }
 

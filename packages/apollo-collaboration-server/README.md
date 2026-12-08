@@ -10,7 +10,8 @@ Apollo plugin.
 ## Running a server
 
 This package isn't published to npm. To run a server, use the Docker image
-`ghcr.io/gmod/apollo-collaboration-server` and follow the
+`ghcr.io/${{ github.repository_owner }}/apollo-collaboration-server` and follow
+the
 [installation guide](https://apollo.jbrowse.org/docs/multi-user/installation/background).
 The
 [local demo](https://apollo.jbrowse.org/docs/multi-user/local-demo/setting-up)

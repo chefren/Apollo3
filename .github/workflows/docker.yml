@@ -20,8 +20,9 @@ on:
 permissions: {}
 
 env:
-  APOLLO_CLI_REGISTRY_IMAGE: ghcr.io/gmod/apollo-cli
-  APOLLO_CS_REGISTRY_IMAGE: ghcr.io/gmod/apollo-collaboration-server
+  APOLLO_CLI_REGISTRY_IMAGE: ghcr.io/${{ github.repository_owner }}/apollo-cli
+  APOLLO_CS_REGISTRY_IMAGE:
+    ghcr.io/${{ github.repository_owner }}/apollo-collaboration-server
 
 jobs:
   build-docker:

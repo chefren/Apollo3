@@ -50,7 +50,7 @@ Next, download the newest Apollo CLI image. This makes sure you aren't using an
 older copy you may have downloaded before.
 
 ```sh
-docker pull ghcr.io/gmod/apollo-cli
+docker pull ghcr.io/${{ github.repository_owner }}/apollo-cli
 ```
 
 Now we'll create a function that wraps the Docker commands that we need to run
