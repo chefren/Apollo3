@@ -96,6 +96,7 @@ jobs:
     with:
       tag: latest
   deploy:
+    if: ${{ github.repository == 'GMOD/Apollo3' }}
     needs: [publish-npm, publish-docker]
     permissions:
       contents: read

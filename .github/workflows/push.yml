@@ -71,7 +71,9 @@ jobs:
       tag: dev
   deploy:
     needs: [docker]
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if:
+      ${{ github.repository == 'GMOD/Apollo3' && github.ref == 'refs/heads/main'
+      }}
     permissions:
       contents: read
       packages: read # pull images from ghcr.io

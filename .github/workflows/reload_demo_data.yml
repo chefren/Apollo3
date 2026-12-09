@@ -29,6 +29,7 @@ permissions: {}
 
 jobs:
   reload:
+    if: ${{ github.repository == 'GMOD/Apollo3' }}
     name: Clean up ${{ inputs.environment }} demo server
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}

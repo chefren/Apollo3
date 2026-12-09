@@ -13,6 +13,7 @@ permissions: {}
 
 jobs:
   reload:
+    if: ${{ github.repository == 'GMOD/Apollo3' }}
     name: Deploy Docusaurus to website
     runs-on: ubuntu-latest
     permissions:

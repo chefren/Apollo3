@@ -36,6 +36,7 @@ permissions: {}
 
 jobs:
   build:
+    if: ${{ github.repository == 'GMOD/Apollo3' }}
     name: Build or fetch and upload
     runs-on: ubuntu-latest
     permissions:
@@ -128,6 +129,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   deploy_collab:
+    if: ${{ github.repository == 'GMOD/Apollo3' }}
     name: Deploy to ${{ inputs.environment }} demo server
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
@@ -215,6 +217,7 @@ jobs:
           docker --context "$ENVIRONMENT" compose --project-name "$PROJECT_NAME" pull
           docker --context "$ENVIRONMENT" compose --project-name "$PROJECT_NAME" up --build --detach --wait --wait-timeout 120
   deploy_local:
+    if: ${{ github.repository == 'GMOD/Apollo3' }}
     name: Deploy to ${{ inputs.environment }} local installation
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
