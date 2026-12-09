@@ -11,10 +11,8 @@ on:
         required: true
       AWS_SECRET_ACCESS_KEY:
         required: true
-      # These are environment secrets. A called workflow only sees secrets its
-      # caller passes, even with `environment` set on the job, so callers must
-      # use `secrets: inherit` for these to be available. They're declared here
-      # so actionlint knows about them.
+      # Callers pass these names explicitly. The environment selected on each
+      # deployment job supplies any environment-scoped values.
       SSH_PRIVATE_KEY:
         required: false
       JWT_SECRET:

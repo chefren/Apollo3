@@ -78,5 +78,14 @@ jobs:
     uses: ./.github/workflows/deploy.yml
     with:
       environment: staging
-    # Environment secrets only reach a called workflow through `inherit`
-    secrets: inherit # zizmor: ignore[secrets-inherit]
+    # Pass names explicitly so required secrets validate even when their
+    # values are supplied by the deployment environment.
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      ROOT_USER_PASSWORD: ${{ secrets.ROOT_USER_PASSWORD }}
